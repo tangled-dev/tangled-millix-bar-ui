@@ -484,6 +484,11 @@ window.millix_bar = new function() {
         }
     }
 
+    // Resizes the bar; the browser clamps the height to 40-400px.
+    function setBarHeight(height) {
+        chrome.send('setMillixBarHeight', [height]);
+    }
+
     function onVisibilityChange() {
         if (document.hidden) {
             stopAdvertisementRendering            = true;
@@ -545,6 +550,7 @@ window.millix_bar = new function() {
         onTotalAdvertisementPaymentUpdate,
         refreshThemeStyles,
         toggleStatusArea,
+        setBarHeight,
         onTransactionAudioEffect,
         showNewAdvertisement,
         onVisibilityChange,
