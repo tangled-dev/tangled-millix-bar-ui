@@ -525,10 +525,12 @@ window.millix_bar = new function() {
             const href_new    = href_origin + '?os_platform=' + version.os_platform + '&os_arch=' + version.os_arch;
             update_version_link.attr('href', href_new);
 
-            update_version_link.off('click').on('click', () => chrome.send('showMillixWallet', [
-                'new_tab',
-                href_new
-            ]));
+            // The wallet's update modal installs the update in place, or links
+            // to the installer when the browser itself must be updated.
+            update_version_link.off('click').on('click', (e) => {
+                e.preventDefault();
+                chrome.send('showMillixWallet', ['?tangled_update=1']);
+            });
         }
         else
         {
